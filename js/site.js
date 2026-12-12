@@ -55,8 +55,6 @@ $$('.button,.nav-cta').forEach(b=>{const t=[...b.childNodes].find(n=>n.nodeType=
 $$('.steps article,.mat-list .mat,.service-lines article').forEach(el=>el.classList.add('reveal'));
 
 /* Zahlen zählen beim ersten Sichtkontakt hoch */
-const counts=$$('[data-count]');
-if(!reduce)once(counts,el=>{const to=+el.dataset.count,t0=performance.now(),d=1400;const tick=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,4);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(tick)};el.textContent='0';requestAnimationFrame(tick)},{threshold:.6});
 
 /* Einblendungen mit kurzer Staffel innerhalb einer Gruppe */
 const reveals=$$('.reveal');
@@ -69,7 +67,7 @@ heads.forEach(h=>{h.innerHTML=h.innerHTML.split(/<br\s*\/?>/i).map((l,i)=>'<span
 once(heads,h=>h.classList.add('is-in'),{threshold:.35});
 
 /* Bilder öffnen sich leise */
-const media=$$('.image-panel,.mat-media,.faq-image,.ref-open,.service-thumb,.process-media,.statement-media');
+const media=$$('.image-panel,.mat-media,.faq-image,.ref-open,.service-thumb,.process-media'+(CSS.supports('animation-timeline','view()')&&!reduce?'':',.statement-media'));
 media.forEach(m=>m.classList.add('clip'));
 once(media,m=>m.classList.add('is-in'),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
 
