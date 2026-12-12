@@ -27,7 +27,7 @@ addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(o
 header?.addEventListener('focusin',()=>header.classList.remove('is-hidden'));
 backToTop?.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
 if(footer){new IntersectionObserver(([e])=>{backToTop?.classList.toggle('on-footer',e.isIntersecting);callFab?.classList.toggle('on-footer',e.isIntersecting)}).observe(footer)}
-const submitBtn=$('.contact-form [type=submit]');
+const submitBtn=$('.contact-form');
 if(submitBtn)new IntersectionObserver(([e])=>[backToTop,callFab].forEach(b=>b?.classList.toggle('near-cta',e.isIntersecting))).observe(submitBtn);
 
 /* Mobile Navigation */
@@ -65,7 +65,7 @@ once(reveals,el=>el.classList.add('visible'),{threshold:.12});
 
 /* Headlines: Wort für Wort aus der Maske, von unscharf zu scharf (Zeilen = <br> im Markup) */
 const heads=$$('.section-head h2,.faq h2,.contact h2,.footer h2');
-heads.forEach(h=>{let i=0;h.innerHTML=h.innerHTML.split(/<br\s*\/?>/i).map(l=>'<span class="line">'+l.trim().split(/\s+/).map(w=>'<span class="w"><span class="w-in" style="--i:'+(i++)+'">'+w+'</span></span>').join(' ')+'</span>').join(' ');h.classList.add('split')});
+heads.forEach(h=>{h.innerHTML=h.innerHTML.split(/<br\s*\/?>/i).map((l,i)=>'<span class="line">'+l.trim().split(/\s+/).map(w=>'<span class="w"><span class="w-in" style="--i:'+i+'">'+w+'</span></span>').join(' ')+'</span>').join(' ');h.classList.add('split')});
 once(heads,h=>h.classList.add('is-in'),{threshold:.35});
 
 /* Bilder öffnen sich leise */
@@ -101,30 +101,31 @@ if(lb&&refGrid&&lb.showModal){
  lb.addEventListener('close',()=>opener?.focus());
 }
 
-/* Material-Links füllen das Nachrichtenfeld vor */
-$$('[data-topic]').forEach(a=>a.addEventListener('click',()=>{const t=$('.contact-form textarea');if(t&&!t.value.trim())t.value='Anfrage zu: '+a.dataset.topic+'\n'}));
-
-/* Formular */
-const form=$('.contact-form'),status=form&&$('.form-status',form);
-if(form)form.addEventListener('submit',async e=>{
- e.preventDefault();
- if(!form.checkValidity()){form.reportValidity();return}
- if(form.elements._gotcha.value)return;
- const d=new FormData(form),endpoint=form.dataset.endpoint;
- // shortcut: without a form endpoint we fall back to the visitor's mail app; set data-endpoint once a form service is booked
- if(!endpoint){
-  const body=`Name: ${d.get('name')}\nKontakt: ${d.get('kontakt')}\nOrt: ${d.get('ort')}\n\n${d.get('nachricht')}`;
-  location.href=`mailto:info@boden-meiske.de?subject=${encodeURIComponent('Anfrage über boden-meiske.de')}&body=${encodeURIComponent(body)}`;
-  status.textContent='Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage.';
-  return;
- }
- const btn=$('[type=submit]',form);btn.disabled=true;status.textContent='Wird gesendet …';
- try{
-  const r=await fetch(endpoint,{method:'POST',body:d,headers:{Accept:'application/json'}});
-  if(!r.ok)throw new Error(r.status);
-  form.reset();
-  status.textContent='Danke! Ihre Anfrage ist angekommen.';
- }catch(err){status.textContent='Das hat leider nicht geklappt. Bitte rufen Sie an: 0177 7091220.'}
- finally{btn.disabled=false}
-});
+/* Anfrage-Assistent: eine Frage pro Schritt, Versand per WhatsApp */
+const form=$('.wizard'),status=form&&$('.form-status',form);
+if(form){
+ const steps=$$('.wz-step',form),bars=$$('.wz-progress i',form),back=$('.wz-back',form),count=$('.wz-count b',form);
+ let cur=0,pointer=false;
+ const val=n=>(form.elements[n]?.value||'').trim();
+ const text=()=>`Anfrage über boden-meiske.de\n\nAnliegen: ${val('anliegen')}\nBelag: ${val('belag')}\nName: ${val('name')}\nTelefon: ${val('telefon')}${val('ort')?'\nOrt: '+val('ort'):''}`;
+ const show=i=>{steps[cur].hidden=true;cur=i;steps[i].hidden=false;steps[i].classList.remove('wz-in');void steps[i].offsetWidth;steps[i].classList.add('wz-in');
+  bars.forEach((b,k)=>b.classList.toggle('on',k<=i));count.textContent=i+1;back.hidden=i===0;
+  $$('[data-pv]',form).forEach(e=>e.textContent=val(e.dataset.pv)||(e.dataset.pv==='ort'?'':'–'));
+  $('[data-mail]',form).href=`mailto:info@boden-meiske.de?subject=${encodeURIComponent('Anfrage über boden-meiske.de')}&body=${encodeURIComponent(text())}`};
+ form.addEventListener('pointerdown',()=>pointer=true);
+ form.addEventListener('keydown',e=>{pointer=false;if(e.key==='Enter'&&e.target.type==='radio'&&cur<2){e.preventDefault();show(cur+1)}});
+ // tiles advance on click only, so arrow keys can move between options without skipping ahead
+ form.addEventListener('change',e=>{if(e.target.type==='radio'&&pointer&&cur<2)setTimeout(()=>show(cur+1),180)});
+ back.addEventListener('click',()=>show(cur-1));
+ /* Material-Links waehlen die passende Antwort vor */
+ $$('[data-topic]').forEach(a=>a.addEventListener('click',()=>{const r=$(`input[data-t="${a.dataset.topic}"]`,form);if(r){r.checked=true;if(r.name==='anliegen'&&!val('belag'))form.elements.belag.value='Noch offen';show(r.name==='anliegen'?1:(val('anliegen')?2:0))}}));
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  for(const [k,st] of [['anliegen',0],['belag',1]])if(!val(k)){show(st);status.textContent='Bitte wählen Sie eine Antwort.';return}
+  if(steps[2].querySelector(':invalid')){form.reportValidity();return}
+  status.textContent='WhatsApp öffnet sich mit Ihrer Anfrage. Kein WhatsApp? Nutzen Sie den E-Mail-Link.';
+  window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text())}`,'_blank','noopener');
+ });
+ form.addEventListener('input',()=>{if(cur===2)$$('[data-pv]',form).forEach(e=>e.textContent=val(e.dataset.pv)||(e.dataset.pv==='ort'?'':'–'))});
+}
 })();
