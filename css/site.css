@@ -87,7 +87,7 @@ blockquote,figure,dl,dd{margin:0}
 .section{position:relative;z-index:1;background:var(--bg);padding:var(--space-section) var(--edge);border-top:1px solid var(--line)}
 /* Erste Fläche legt sich wie eine Diele über den stehenden Hero */
 .intro.section{border-top:0;box-shadow:0 -24px 48px -16px rgba(25,28,29,.35)}
-.grid-12,.intro-grid,.faq,.contact{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.grid-12,.intro-grid,.contact{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
 
 /* 4 Bausteine */
 .mat-tag,.facts dt,.contact-form label,.footer-grid h3,.steps b,.hero-meta{font-size:var(--fs-label);font-weight:500;line-height:1.4;letter-spacing:.01em}
@@ -254,9 +254,7 @@ blockquote,figure,dl,dd{margin:0}
 .steps p{color:var(--ink-2)}
 
 /* FAQ */
-.faq{align-items:start;row-gap:48px}
-.faq-main{grid-column:1/span 7}
-.faq h2{margin:0 0 clamp(40px,4vw,64px)}
+.faq h2{margin:0}
 .faq-image{grid-column:9/span 4;position:sticky;top:calc(var(--header-h-small) + 32px);aspect-ratio:3/4;overflow:hidden;border-radius:var(--radius);background:var(--sand)}
 .faq-image img{width:100%;height:100%;object-fit:cover}
 .accordion{border-top:1px solid var(--line)}
@@ -384,7 +382,7 @@ blockquote,figure,dl,dd{margin:0}
   .hero-claim{flex-direction:column;gap:0;font-size:clamp(44px,13vw,68px)}
   .hero-meta{flex-direction:column;gap:6px;font-size:12px;letter-spacing:.1em}
 
-  .intro-grid,.faq,.contact{grid-template-columns:minmax(0,1fr)}
+  .intro-grid,.contact{grid-template-columns:minmax(0,1fr)}
   .intro-grid .image-panel,.intro-side,.faq-main,.faq-image,.contact-copy,.contact-form{grid-column:1/-1}
   .intro-grid .image-panel{aspect-ratio:4/3}
   .faq-image{position:static;aspect-ratio:4/3}
@@ -515,3 +513,6 @@ blockquote,figure,dl,dd{margin:0}
 .wz-back[hidden],.wz-step[hidden]{display:none}
 @media(max-width:600px){.tiles,.tiles-3{grid-template-columns:minmax(0,1fr)}.tile span{min-height:56px}}
 @media(prefers-reduced-motion:reduce){.wz-step.wz-in{animation:none}}
+.faq-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+.faq .section-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:900px){.faq-cols{grid-template-columns:minmax(0,1fr)}.faq-cols .accordion+.accordion{border-top:0}}
