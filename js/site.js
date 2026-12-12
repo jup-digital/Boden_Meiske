@@ -48,6 +48,16 @@ const claim=$('.hero-claim');
 if(claim){[...claim.children].forEach((sp,i)=>{sp.innerHTML=`<span class="line-in" style="--i:${i}">${sp.innerHTML}</span>`;sp.classList.add('line')})}
 if(hero){void hero.offsetWidth;hero.classList.add('is-in')}
 
+/* Button-Text rollt beim Hover nach oben (Kopie per ::after) */
+$$('.button,.nav-cta').forEach(b=>{const t=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!t)return;const w=t.textContent.trim(),r=document.createElement('span');r.className='roll';const i=document.createElement('span');i.className='roll-in';i.textContent=w;i.dataset.t=w;r.append(i);t.after(' ');t.replaceWith(r)});
+
+/* Karten und Schritte reihen sich gestaffelt ein */
+$$('.steps article,.mat-list .mat,.service-lines article').forEach(el=>el.classList.add('reveal'));
+
+/* Zahlen zählen beim ersten Sichtkontakt hoch */
+const counts=$$('[data-count]');
+if(!reduce)once(counts,el=>{const to=+el.dataset.count,t0=performance.now(),d=1400;const tick=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,4);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(tick)};el.textContent='0';requestAnimationFrame(tick)},{threshold:.6});
+
 /* Einblendungen mit kurzer Staffel innerhalb einer Gruppe */
 const reveals=$$('.reveal');
 reveals.forEach(el=>{const i=[...el.parentElement.children].filter(c=>c.classList.contains('reveal')).indexOf(el);if(i>0&&!reduce)el.style.transitionDelay=Math.min(i,3)*80+'ms'});
@@ -59,7 +69,7 @@ heads.forEach(h=>{let i=0;h.innerHTML=h.innerHTML.split(/<br\s*\/?>/i).map(l=>'<
 once(heads,h=>h.classList.add('is-in'),{threshold:.35});
 
 /* Bilder öffnen sich leise */
-const media=$$('.image-panel,.mat-media,.faq-image,.ref-open,.service-thumb');
+const media=$$('.image-panel,.mat-media,.faq-image,.ref-open,.service-thumb,.process-media,.statement-media');
 media.forEach(m=>m.classList.add('clip'));
 once(media,m=>m.classList.add('is-in'),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
 
