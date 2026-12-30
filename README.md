@@ -233,3 +233,8 @@ Hero bleibt (mit langsamem Zoom aufs Foto, 18 s); darunter Prinzipien nach Frame
 - Datenschutz: IONOS statt Vercel, Anfrage per WhatsApp statt Formular.
 - Fix: „Lieber per E-Mail senden“ enthält jetzt auch Name, Telefon und Ort.
 - Kundenwünsche aus dem Chat: Rigips-Foto im Ablauf durch eigenes Baustellenfoto (`ref_nas12`) ersetzt, Nummerierung 01–04 überall entfernt.
+
+## v124 – SEO (30.12.2026)
+- Adresse sichtbar im Footer, gleich wie im Schema und Impressum. Schema: `@id`, Bundesland, Leistungen mit Beschreibung.
+- Rechtsseiten mit Canonical und Description, `/index.html` leitet auf `/`, Alt-Texte für die Leistungsbilder.
+- Offen, nur mit Angaben vom Kunden: Einsatzorte, Öffnungszeiten, Google-Unternehmensprofil, eigene Seiten je Leistung.
