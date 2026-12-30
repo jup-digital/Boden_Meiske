@@ -71,8 +71,6 @@ const media=$$('.image-panel,.mat-media,.faq-image,.ref-open,.service-thumb,.pro
 media.forEach(m=>m.classList.add('clip'));
 once(media,m=>m.classList.add('is-in'),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
 
-const facts=$('.facts');if(facts)once([facts],el=>el.classList.add('is-in'),{threshold:.3});
-
 /* Intro-Zitat liest sich Wort für Wort ein */
 const quote=$('.intro-statement'),qp=quote?.querySelector('p');
 if(quote&&qp&&!reduce){
@@ -85,7 +83,7 @@ if(quote&&qp&&!reduce){
 
 /* Referenzen: mehr zeigen, Lightbox */
 const refGrid=$('[data-refs]'),refMore=$('[data-refs-more]');
-if(refGrid&&refMore)refMore.addEventListener('click',()=>{refGrid.classList.add('is-open');refMore.setAttribute('aria-expanded','true');$$('.ref .clip',refGrid).forEach(m=>m.classList.add('is-in'));$('.ref:nth-child(6) .ref-open',refGrid)?.focus({preventScroll:true})});
+if(refGrid&&refMore)refMore.addEventListener('click',()=>{const first=$$('.ref',refGrid).find(r=>!r.offsetParent);refGrid.classList.add('is-open');refMore.setAttribute('aria-expanded','true');$$('.ref .clip',refGrid).forEach(m=>m.classList.add('is-in'));first?.querySelector('.ref-open').focus({preventScroll:true})});
 const lb=$('[data-lightbox]');
 if(lb&&refGrid&&lb.showModal){
  const refs=$$('.ref',refGrid),img=$('[data-lb-img]',lb);let cur=0,opener=null;

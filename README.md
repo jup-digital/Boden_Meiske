@@ -239,3 +239,9 @@ Hero bleibt (mit langsamem Zoom aufs Foto, 18 s); darunter Prinzipien nach Frame
 - Rechtsseiten mit Canonical und Description, `/index.html` leitet auf `/`, Alt-Texte für die Leistungsbilder.
 - v125: Anfrage-Assistent mit „Weiter“ (vorher hing man nach „Zurück“ fest) und Fokusführung, 404-Seite, neues Teilen-Bild, ungenutzte Dateien entfernt.
 - Offen, nur mit Angaben vom Kunden: Einsatzorte, Öffnungszeiten, Google-Unternehmensprofil, eigene Seiten je Leistung.
+
+## v126 – Feinschliff mit Design-Skills (Branch `feinschliff-v126`)
+- Referenzen direkt nach den Leistungen, 6 statt 3 Fotos sichtbar, mobil zweispaltig.
+- Intro gestrafft: große Unterzeile als Einstieg, Faktentabelle und doppelter Über-uns-Text entfernt.
+- Ablauf ohne Kästen, nur mit Fortschrittslinie. Wörterband bewegt sich nur noch beim Scrollen.
+- Zitat neben eigenem Foto (`ref_nas13`) statt Stockfoto. Labels über den Materialien entfernt.
