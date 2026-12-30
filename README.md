@@ -237,4 +237,5 @@ Hero bleibt (mit langsamem Zoom aufs Foto, 18 s); darunter Prinzipien nach Frame
 ## v124 – SEO (30.12.2026)
 - Adresse sichtbar im Footer, gleich wie im Schema und Impressum. Schema: `@id`, Bundesland, Leistungen mit Beschreibung.
 - Rechtsseiten mit Canonical und Description, `/index.html` leitet auf `/`, Alt-Texte für die Leistungsbilder.
+- v125: Anfrage-Assistent mit „Weiter“ (vorher hing man nach „Zurück“ fest) und Fokusführung, 404-Seite, neues Teilen-Bild, ungenutzte Dateien entfernt.
 - Offen, nur mit Angaben vom Kunden: Einsatzorte, Öffnungszeiten, Google-Unternehmensprofil, eigene Seiten je Leistung.

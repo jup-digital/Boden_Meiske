@@ -102,22 +102,24 @@ if(lb&&refGrid&&lb.showModal){
 /* Anfrage-Assistent: eine Frage pro Schritt, Versand per WhatsApp */
 const form=$('.wizard'),status=form&&$('.form-status',form);
 if(form){
- const steps=$$('.wz-step',form),bars=$$('.wz-progress i',form),back=$('.wz-back',form),count=$('.wz-count b',form);
+ const steps=$$('.wz-step',form),bars=$$('.wz-progress i',form),back=$('.wz-back',form),next=$('.wz-next',form),count=$('.wz-count b',form);
  let cur=0,pointer=false;
  const val=n=>(form.elements[n]?.value||'').trim();
  const text=()=>`Anfrage über boden-meiske.de\n\nAnliegen: ${val('anliegen')}\nBelag: ${val('belag')}\nName: ${val('name')}\nTelefon: ${val('telefon')}${val('ort')?'\nOrt: '+val('ort'):''}`;
  const mail=()=>{$('[data-mail]',form).href=`mailto:info@boden-meiske.de?subject=${encodeURIComponent('Anfrage über boden-meiske.de')}&body=${encodeURIComponent(text())}`};
- const show=i=>{steps[cur].hidden=true;cur=i;steps[i].hidden=false;steps[i].classList.remove('wz-in');void steps[i].offsetWidth;steps[i].classList.add('wz-in');
-  bars.forEach((b,k)=>b.classList.toggle('on',k<=i));count.textContent=i+1;back.hidden=i===0;
+ const chosen=()=>cur<2&&!!steps[cur].querySelector(':checked');
+ const show=(i,focus=true)=>{steps[cur].hidden=true;cur=i;steps[i].hidden=false;steps[i].classList.remove('wz-in');void steps[i].offsetWidth;steps[i].classList.add('wz-in');
+  bars.forEach((b,k)=>b.classList.toggle('on',k<=i));count.textContent=i+1;back.hidden=i===0;next.hidden=!chosen();status.textContent='';
   $$('[data-pv]',form).forEach(e=>e.textContent=val(e.dataset.pv)||(e.dataset.pv==='ort'?'':'–'));
-  mail()};
+  mail();if(focus)$('legend',steps[i]).focus({preventScroll:true})};
  form.addEventListener('pointerdown',()=>pointer=true);
  form.addEventListener('keydown',e=>{pointer=false;if(e.key==='Enter'&&e.target.type==='radio'&&cur<2){e.preventDefault();show(cur+1)}});
  // tiles advance on click only, so arrow keys can move between options without skipping ahead
- form.addEventListener('change',e=>{if(e.target.type==='radio'&&pointer&&cur<2)setTimeout(()=>show(cur+1),180)});
+ form.addEventListener('change',e=>{next.hidden=!chosen();if(e.target.type==='radio'&&pointer&&cur<2)setTimeout(()=>show(cur+1),180)});
  back.addEventListener('click',()=>show(cur-1));
+ next.addEventListener('click',()=>{if(chosen())show(cur+1)});
  /* Material-Links waehlen die passende Antwort vor */
- $$('[data-topic]').forEach(a=>a.addEventListener('click',()=>{const r=$(`input[data-t="${a.dataset.topic}"]`,form);if(r){r.checked=true;if(r.name==='anliegen'&&!val('belag'))form.elements.belag.value='Noch offen';show(r.name==='anliegen'?1:(val('anliegen')?2:0))}}));
+ $$('[data-topic]').forEach(a=>a.addEventListener('click',()=>{const r=$(`input[data-t="${a.dataset.topic}"]`,form);if(r){r.checked=true;if(r.name==='anliegen'&&!val('belag'))form.elements.belag.value='Noch offen';show(r.name==='anliegen'?1:(val('anliegen')?2:0),false)}}));
  form.addEventListener('submit',e=>{
   e.preventDefault();
   for(const [k,st] of [['anliegen',0],['belag',1]])if(!val(k)){show(st);status.textContent='Bitte wählen Sie eine Antwort.';return}

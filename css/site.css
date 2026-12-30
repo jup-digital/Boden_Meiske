@@ -501,9 +501,12 @@ blockquote,figure,dl,dd{margin:0}
 .wz-preview-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:var(--fs-label);color:#2F6B47}
 .wz-preview span:empty{display:none}
 .wz-mail{justify-self:start;color:var(--ink-2);font-size:var(--fs-small);text-decoration:underline;text-underline-offset:3px}
-.wz-back{justify-self:start;padding:0;border:0;background:none;color:var(--ink-2);font:inherit;font-size:var(--fs-small);cursor:pointer}
+.wz-back{min-height:44px;padding:0;border:0;background:none;color:var(--ink-2);font:inherit;font-size:var(--fs-small);cursor:pointer}
 .wz-back:hover{color:var(--ink)}
-.wz-back[hidden],.wz-step[hidden]{display:none}
+.wz-nav{display:flex;align-items:center;gap:24px}
+.wz-nav .wz-next{margin-left:auto}
+.wizard legend:focus{outline:none}
+.wz-back[hidden],.wz-next[hidden],.wz-step[hidden]{display:none}
 @media(max-width:600px){.tiles,.tiles-3{grid-template-columns:minmax(0,1fr)}.tile span{min-height:56px}}
 @media(prefers-reduced-motion:reduce){.wz-step.wz-in{animation:none}}
 .faq-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);align-items:start}

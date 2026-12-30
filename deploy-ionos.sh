@@ -17,7 +17,7 @@ backup="../../../99_Archiv/ionos-webspace_$(date +%Y-%m-%d_%H%M)"
 stage="$(mktemp -d)"
 trap 'rm -r "$stage"' EXIT
 mkdir -p "$backup" "$stage/js"
-cp -R index.html impressum.html datenschutz.html legal.css robots.txt sitemap.xml .htaccess css assets "$stage/"
+cp -R index.html impressum.html datenschutz.html 404.html legal.css robots.txt sitemap.xml .htaccess css assets "$stage/"
 cp js/site.js "$stage/js/"
 find "$stage" -name .DS_Store -delete
 

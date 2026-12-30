@@ -1,5 +1,6 @@
 # IONOS / Apache
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 
 RewriteEngine On
 # HTTPS erzwingen, www auf ohne-www (setzt ein aktives Zertifikat voraus, deploy-ionos.sh prueft das)
