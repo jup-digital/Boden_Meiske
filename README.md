@@ -226,3 +226,10 @@ Hero bleibt (mit langsamem Zoom aufs Foto, 18 s); darunter Prinzipien nach Frame
 - Reduced Motion: kein Sticky-Ausblenden, keine Wort-/Unschärfe-Animation, keine Bilddrift.
 - v108: Header-/Footer-Logo = Block-M mit Holzmaserung (Kundendatei, vektorisiert) + Nunito-Wortmarke „Boden Meiske“. Quelle: `01_Brand/01_Logo/Final_2026-11/build_header_v108.py`.
 - v109: Akzentfarbe Terrakotta `#B5532F` statt Coral, Schrift auf Buttons weiß (4,95:1), Hover `#9F4A2B` (6,0:1).
+
+## v123 – Livegang bei IONOS (Branch `ionos-livegang`, 30.12.2026)
+- Hosting: IONOS-Webspace des Kunden. `./deploy-ionos.sh <host> <benutzer> [zielordner]` sichert erst den Webspace nach `99_Archiv/`, lädt dann hoch und löscht dort nichts.
+- Das Skript bricht ab, solange das SSL-Zertifikat fehlt oder der Prüfhinweis im Datenschutz steht.
+- Datenschutz: IONOS statt Vercel, Anfrage per WhatsApp statt Formular.
+- Fix: „Lieber per E-Mail senden“ enthält jetzt auch Name, Telefon und Ort.
+- Kundenwünsche aus dem Chat: Rigips-Foto im Ablauf durch eigenes Baustellenfoto (`ref_nas12`) ersetzt, Nummerierung 01–04 überall entfernt.

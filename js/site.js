@@ -106,10 +106,11 @@ if(form){
  let cur=0,pointer=false;
  const val=n=>(form.elements[n]?.value||'').trim();
  const text=()=>`Anfrage über boden-meiske.de\n\nAnliegen: ${val('anliegen')}\nBelag: ${val('belag')}\nName: ${val('name')}\nTelefon: ${val('telefon')}${val('ort')?'\nOrt: '+val('ort'):''}`;
+ const mail=()=>{$('[data-mail]',form).href=`mailto:info@boden-meiske.de?subject=${encodeURIComponent('Anfrage über boden-meiske.de')}&body=${encodeURIComponent(text())}`};
  const show=i=>{steps[cur].hidden=true;cur=i;steps[i].hidden=false;steps[i].classList.remove('wz-in');void steps[i].offsetWidth;steps[i].classList.add('wz-in');
   bars.forEach((b,k)=>b.classList.toggle('on',k<=i));count.textContent=i+1;back.hidden=i===0;
   $$('[data-pv]',form).forEach(e=>e.textContent=val(e.dataset.pv)||(e.dataset.pv==='ort'?'':'–'));
-  $('[data-mail]',form).href=`mailto:info@boden-meiske.de?subject=${encodeURIComponent('Anfrage über boden-meiske.de')}&body=${encodeURIComponent(text())}`};
+  mail()};
  form.addEventListener('pointerdown',()=>pointer=true);
  form.addEventListener('keydown',e=>{pointer=false;if(e.key==='Enter'&&e.target.type==='radio'&&cur<2){e.preventDefault();show(cur+1)}});
  // tiles advance on click only, so arrow keys can move between options without skipping ahead
@@ -124,6 +125,6 @@ if(form){
   status.textContent='WhatsApp öffnet sich mit Ihrer Anfrage. Kein WhatsApp? Nutzen Sie den E-Mail-Link.';
   window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text())}`,'_blank','noopener');
  });
- form.addEventListener('input',()=>{if(cur===2)$$('[data-pv]',form).forEach(e=>e.textContent=val(e.dataset.pv)||(e.dataset.pv==='ort'?'':'–'))});
+ form.addEventListener('input',()=>{mail();if(cur===2)$$('[data-pv]',form).forEach(e=>e.textContent=val(e.dataset.pv)||(e.dataset.pv==='ort'?'':'–'))});
 }
 })();

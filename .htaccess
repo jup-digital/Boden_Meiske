@@ -1,0 +1,23 @@
+# IONOS / Apache
+DirectoryIndex index.html
+
+RewriteEngine On
+# HTTPS erzwingen, www auf ohne-www (setzt ein aktives Zertifikat voraus, deploy-ionos.sh prueft das)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://boden-meiske.de%{REQUEST_URI} [L,R=301]
+# Alte Seite: index.php?neufis=... auf die Startseite
+RewriteRule ^index\.php$ / [QSD,L,R=301]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=2592000"
+  </If>
+</IfModule>
+
+AddType font/woff2 .woff2
+AddType image/webp .webp
